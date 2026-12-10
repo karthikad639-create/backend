@@ -31,8 +31,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Create environment file
+        env:
+          PORT: ${{ secrets.PORT }}
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          printf 'PORT=%s\n' "$PORT" >> .env
+          printf 'MONGO_URI=%s\n' "$MONGO_URI" >> .env
+          printf 'JWT_SECRET=%s\n' "$JWT_SECRET" >> .env
+
       - name: Run tests
-        run: npm test --if-present
+        run: npm test
 
       - name: Build completed
         run: echo "Pulseworks AI CI completed successfully!"
